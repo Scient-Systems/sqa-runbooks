@@ -16,6 +16,7 @@ change prod.
 | Django admin | `https://<site>/admin/` |
 | Course prices | `https://<site>/admin/course_modes/coursemode/` |
 | Users, plans, purchases, plan payments | `https://<site>/admin/sqa_django_app/` |
+| User accounts | `https://<site>/admin/auth/user/` |
 | Switches | `https://<site>/admin/waffle/switch/` |
 
 `<site>` is `lms.stemquestacademy.com` (prod), `staging.stemquestacademy.com` (staging),
@@ -302,7 +303,70 @@ Don't edit purchases or plan payments by hand. Stripe updates them.
 
 ---
 
-## 9. Deleting a course
+## 9. Learner accounts
+
+Django admin → **Authentication and Authorization → Users** → search by username or email.
+
+### Add an account
+
+Learners normally sign up themselves. To add one by hand:
+
+1. **Users → Add user.** Set a username and password. Save.
+2. On the next page, add the **email**. Tick **Active**. Save.
+3. Give them a plan: **User memberships → Add** (section 5). Accounts added here get no plan
+   by themselves.
+
+### Someone can't log in
+
+| Check | Fix |
+|---|---|
+| **Active** is not ticked on their user | They never confirmed their email. Tick **Active** and save. |
+| They use a different email than you think | Search by email, not only username. |
+| They forgot the password | They use "Forgot password" on the login page. Or open their user and use the password link at the top to set a new one. |
+
+### Make someone staff
+
+- **Staff status:** can open the Django admin, and sees and opens every course.
+- **Superuser status:** can do everything, including recommended courses.
+
+Only tick these for people who run the platform. A staff account is not a good test account
+(section 13).
+
+To let someone teach or edit one course only, add them to that course's team instead: Studio →
+the course → **Settings → Course Team**.
+
+---
+
+## 10. Enrolling or removing a learner
+
+In the LMS, open the course → **Instructor** tab → **Membership** → **Batch Enrollment**.
+
+1. Paste usernames or emails, one per line.
+2. Click **Enroll**, or **Unenroll** to remove them.
+
+- If the course needs a plan, the learner must have it, or the enrollment is refused. This applies
+  to staff-added enrollments too. Give them the plan first (section 5), or a purchase.
+- Removing a learner does not refund them. Refunds are done in Stripe (section 8).
+
+To see who is enrolled, use **Course enrollments** (section 8).
+
+---
+
+## 11. Course pages and discussions
+
+Studio → the course → **Content → Pages & Resources**.
+
+| To | Do this |
+|---|---|
+| Turn discussions on or off | Open **Discussion**, switch it on or off, save. |
+| Add a page (e.g. Glossary, Prerequisites) | **Custom pages → New page**. Write it, save. |
+| Hide or reorder pages | In **Custom pages**, use the eye icon to hide, drag to reorder. |
+
+Each page shows as a tab at the top of the course. Changes show without a publish.
+
+---
+
+## 12. Deleting a course
 
 Deleting is permanent. Export the course first if you might need it (Studio → Tools → Export).
 
@@ -326,7 +390,7 @@ yes | kubectl exec -i -n <namespace> deploy/cms -- \
 
 ---
 
-## 10. Testing your changes
+## 13. Testing your changes
 
 Test on staging first. Use a learner account, not staff: staff see and open everything.
 
