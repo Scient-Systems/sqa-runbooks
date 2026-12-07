@@ -159,7 +159,7 @@ in **runbook 06 §2** — read it once early; it's the conceptual spine.
   *before* the runbook that uses them.
 - **First day:** 00 (this) → 01 (set up your machine) → 02 (understand Tutor) → 03 (run it).
 - **First task:** whichever of 04–14 matches the job (see §4 table).
-- **Running the platform (admins):** 20 — audiences, tiers, prices, switches, purchases, deleting courses.
+- **Managing the platform:** 20. Course settings, prices, users, plans, switches.
 - **When stuck:** 15 (troubleshooting) — a symptom→fix index — plus `concepts/11`
   (the debugging method) and `concepts/12` (war stories) for the *how to think* half.
 
