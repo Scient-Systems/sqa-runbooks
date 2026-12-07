@@ -15,7 +15,7 @@ change prod.
 | Studio | `https://studio.<site>/` |
 | Django admin | `https://<site>/admin/` |
 | Course prices | `https://<site>/admin/course_modes/coursemode/` |
-| Users, plans, purchases | `https://<site>/admin/sqa_django_app/` |
+| Users, plans, purchases, plan payments | `https://<site>/admin/sqa_django_app/` |
 | Switches | `https://<site>/admin/waffle/switch/` |
 
 `<site>` is `lms.stemquestacademy.com` (prod), `staging.stemquestacademy.com` (staging),
@@ -219,18 +219,86 @@ All switch names start with `sqa_django_app.`.
 
 ---
 
-## 8. Payments and refunds
+## 8. Viewing purchases, plans and enrollments
 
-Django admin → **SQA Django App**:
+All of these are in the Django admin. Each page has a search box and filters on the right.
 
-- **Course purchases:** every course someone bought, with the amount and status (`paid` or
-  `refunded`).
-- **Membership payments:** every plan subscription, with its status and end date.
+### Course purchases
 
-**Refunds:** refund in the Stripe dashboard. The site then removes the learner's access to that
-course by itself. Any refund, full or partial, removes access.
+Django admin → **SQA Django App → Course purchases**
 
-Don't edit these records by hand. Stripe updates them.
+Every course someone bought.
+
+| Column | Shows |
+|---|---|
+| User | who bought it |
+| Course id | which course |
+| Amount, Currency | what they paid |
+| Status | `paid`, or `refunded` |
+| Created | when they bought it |
+
+- **Search** by username, email, course id (e.g. `CS101`) or Stripe payment id.
+- **Filter** by status.
+
+### Learners' plans
+
+Django admin → **SQA Django App → User memberships**
+
+Every learner's current plan.
+
+| Column | Shows |
+|---|---|
+| User | the learner |
+| Level | their plan (Bronze, Silver, Platinum, Enterprise) |
+| Account type | which audience's courses they see |
+| Is active | whether the plan counts |
+| Start date, End date | when the plan started and ends |
+
+- **Search** by username or email.
+- **Filter** by plan, account type or active.
+
+To count learners on a plan: filter by **Level**. The total shows at the bottom of the list.
+
+### Plan payments
+
+Django admin → **SQA Django App → Membership payments**
+
+Every paid plan subscription in Stripe.
+
+| Column | Shows |
+|---|---|
+| User | who pays |
+| Level | the plan they pay for |
+| Status | Stripe's status: `active` (paying), `canceled` (ended), `past_due` (a payment failed) |
+| Current period end | when the paid month ends |
+| Cancel at period end | ticked if they cancelled and it stops at that date |
+| Created | when they first subscribed |
+
+- **Search** by username, email or Stripe customer or subscription id.
+- **Filter** by status, plan, or cancel at period end.
+
+### Course enrollments
+
+Django admin → **Student → Course enrollments**
+
+Who is enrolled in which course.
+
+- **Search** by username or course id.
+- **Filter** by active. An inactive row means the learner left the course or was removed.
+
+### Which courses need which plan
+
+Django admin → **SQA Django App → Course membership requirements**
+
+Each course that needs a plan, and which one. Filter by plan to see every Platinum course, for
+example. Change these in Studio (section 1), not here: the next publish overwrites edits made here.
+
+### Refunds
+
+Refund in the Stripe dashboard. The site then marks the purchase `refunded` and removes the
+learner's access to that course by itself. Any refund, full or partial, removes access.
+
+Don't edit purchases or plan payments by hand. Stripe updates them.
 
 ---
 
