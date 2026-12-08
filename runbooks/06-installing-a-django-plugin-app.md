@@ -257,7 +257,7 @@ switch, you need a restart because routes register at import time — §6.)
 ```bash
 tutor dev restart lms
 ```
-**5. Verify against the running server** (not via `exec` introspection — §9 in runbook 03):
+**5. Verify against the running server** (not via `exec` introspection, see runbook 03 section 7):
 ```bash
 curl -H "Cookie: sessionid=<…>" http://local.openedx.io:8000/sqa/api/ping/
 # {"pong": true, "level": "basic"}

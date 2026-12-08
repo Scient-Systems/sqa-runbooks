@@ -60,9 +60,9 @@ nav:
       - C12 · War stories: concepts/12-war-stories.md
       - C13 · State, data & backups: concepts/13-state-and-data.md
       - C14 · Anatomy of a feature: concepts/14-anatomy-of-a-feature.md
-  - 01 · Local dev environment setup: 01-local-dev-environment-setup.md
-  - 02 · Tutor architecture explained: 02-tutor-architecture-explained.md
-  - 03 · Running Open edX locally: 03-running-openedx-locally.md
+  - 01 · Set up your computer: 01-local-dev-environment-setup.md
+  - 02 · How Tutor works: 02-tutor-architecture-explained.md
+  - 03 · Run Open edX on your computer: 03-running-openedx-locally.md
   - 04 · Admin & user management: 04-admin-and-user-management.md
   - 05 · Creating & managing courses: 05-creating-and-managing-courses.md
   - 06 · Installing a Django plugin app: 06-installing-a-django-plugin-app.md

@@ -97,8 +97,8 @@ image → pod → browser*.
 ## 5. Releases & upgrades — the future tax
 
 Open edX ships **named releases** (~every 6 months), and **each Tutor major version is
-married to one of them** — our Tutor 21.x runs release "Teak"-era code as image tag
-`21.0.2`. Upgrading is therefore never "bump a number": it's new Tutor + new images +
+married to one of them** — our Tutor 22.x runs the "Verawood" release (`release/verawood.1`), image tag
+`22.0.2`. Upgrading is therefore never "bump a number": it's new Tutor + new images +
 **database migrations** (backup first! → concepts/13) + re-validating everything we've
 customized. Budget the honest checklist now, not during the upgrade:
 

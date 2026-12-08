@@ -163,6 +163,7 @@ in **runbook 06 §2** — read it once early; it's the conceptual spine.
 - **When stuck:** 15 (troubleshooting) — a symptom→fix index — plus `concepts/11`
   (the debugging method) and `concepts/12` (war stories) for the *how to think* half.
 
-> Conventions in these runbooks: shell blocks are copy-paste-ready. `<ANGLE_BRACKETS>` mean
-> "replace this". 🚨 marks a footgun that has actually cost us hours. ✅ marks a verification
-> step — never skip those; "it built" is not "it works".
+> Conventions in these runbooks: shell blocks can be copied and run as they are.
+> `<ANGLE_BRACKETS>` mean "replace this". A note starting with **Careful:** marks a mistake that
+> has cost us time before (older runbooks mark these with 🚨). ✅ marks a check. Do not skip the
+> checks: a build that finishes is not proof that the site works.
